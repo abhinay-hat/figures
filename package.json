@@ -1,0 +1,13 @@
+{
+  "name": "figures",
+  "private": true,
+  "type": "module",
+  "description": "Figures: one real problem per post, the system built for it, and what was measured. By Abhinay Reddy Padidam.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && python3 -m http.server 4321 -d dist"
+  },
+  "dependencies": {
+    "marked": "^18.4.0"
+  }
+}

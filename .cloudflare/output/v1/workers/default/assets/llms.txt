@@ -1,12 +1,13 @@
 # Figures
 
-> One real problem per figure: the system built to solve it, and what was measured. Written by Abhinay Reddy Padidam, a Product AI Engineer in Hyderabad, India (https://www.iamabhinay.com).
+> An engineering blog about building AI systems that hold up in real use. Each post takes one real problem, shows the system built for it, and gives the numbers that were measured. Written by Abhinay Reddy Padidam, a Product AI Engineer in Hyderabad, India (https://www.iamabhinay.com).
 
-## Figures
+## Posts
 - [FIG. 03: Voice-Dub makes you read the transcript first](https://figures.iamabhinay.com/voice-dub-transcript-first/): In a dubbing pipeline, a wrong word in the transcript becomes a wrong translation, a cloned voice saying it, and lips redrawn to match. So the one human check sits before all of that.
 - [FIG. 02: On a 2019 phone, 4-bit wasn't faster](https://figures.iamabhinay.com/q8-beat-4-bit/): I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.
 - [FIG. 01: plumb won't write a number it can't find](https://figures.iamabhinay.com/plumb-number-check/): Why every number in a plumb answer is checked against the rows the query returned, and why "the data can't answer that" is a real answer.
 
-## About the author
+## About
+- [About Figures](https://figures.iamabhinay.com/about/): who writes it, the format, and corrections.
 - [Abhinay Reddy Padidam](https://www.iamabhinay.com): portfolio, projects and ways to work together.
 - Feed: https://figures.iamabhinay.com/feed.xml

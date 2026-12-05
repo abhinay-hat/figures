@@ -11,68 +11,111 @@
 <link rel="alternate" type="application/rss+xml" title="Figures, by Abhinay Reddy Padidam" href="https://figures.iamabhinay.com/feed.xml">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-05T00:00:00+05:30">
+<meta property="article:author" content="https://www.iamabhinay.com">
 <meta property="og:site_name" content="Figures">
 <meta property="og:title" content="plumb won't write a number it can't find | Figures">
 <meta property="og:description" content="Every number in a plumb answer is checked against the rows the query returned, and saying the data cannot answer counts as a real answer.">
 <meta property="og:url" content="https://figures.iamabhinay.com/plumb-number-check/">
 <meta property="og:image" content="https://figures.iamabhinay.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#F2F2EE">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"worksFor":{"@id":"https://www.iamabhinay.com/#asbl"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Organization","@id":"https://www.iamabhinay.com/#asbl","name":"ASBL","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}},{"@type":"Organization","@id":"https://www.iamabhinay.com/#delta","name":"Delta Analytics","url":"https://deltaanalytics.ai"},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"One real problem per figure: the system built to solve it, and what was measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/plumb-number-check/#post","headline":"plumb won't write a number it can't find","description":"Why every number in a plumb answer is checked against the rows the query returned, and why \"the data can't answer that\" is a real answer.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/plumb-number-check/","wordCount":471,"keywords":"plumb, LLMs, data","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/art/figures.webp"},{"@type":"FAQPage","@id":"https://figures.iamabhinay.com/plumb-number-check/#faq","mainEntity":[{"@type":"Question","name":"What does plumb do?","acceptedAnswer":{"@type":"Answer","text":"It answers questions about a spreadsheet in plain English by writing SQL, running it on DuckDB, and showing the query under every answer."}},{"@type":"Question","name":"How does plumb stop made-up numbers?","acceptedAnswer":{"@type":"Answer","text":"After the query runs, every number in the written answer is looked up in the rows that came back. If a number is not there, the text is replaced."}},{"@type":"Question","name":"What happens when the data cannot answer?","acceptedAnswer":{"@type":"Answer","text":"A planner sends each question one of five ways: answer, ask what an unclear term means, say what is missing, chat, or build a dashboard. If the columns cannot answer, plumb says so."}},{"@type":"Question","name":"How is the SQL kept safe?","acceptedAnswer":{"@type":"Answer","text":"Before any SQL runs, a guard parses it with sqlglot and checks it against the schema of the sheets you loaded."}},{"@type":"Question","name":"Can I try plumb?","acceptedAnswer":{"@type":"Answer","text":"Yes, at plumb.iamabhinay.com. The source is on GitHub at github.com/abhinay-hat/plumb."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"worksFor":{"@id":"https://www.iamabhinay.com/#asbl"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Organization","@id":"https://www.iamabhinay.com/#asbl","name":"ASBL","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}},{"@type":"Organization","@id":"https://www.iamabhinay.com/#delta","name":"Delta Analytics","url":"https://deltaanalytics.ai"},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"An engineering blog about building AI systems that hold up in real use. Each post takes one real problem, shows the system built for it, and gives the numbers that were measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/plumb-number-check/#post","headline":"plumb won't write a number it can't find","description":"Why every number in a plumb answer is checked against the rows the query returned, and why \"the data can't answer that\" is a real answer.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/plumb-number-check/","wordCount":471,"keywords":"plumb, LLMs, data","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/og.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Figures","item":"https://figures.iamabhinay.com/"},{"@type":"ListItem","position":2,"name":"plumb won't write a number it can't find","item":"https://figures.iamabhinay.com/plumb-number-check/"}]},{"@type":"FAQPage","@id":"https://figures.iamabhinay.com/plumb-number-check/#faq","mainEntity":[{"@type":"Question","name":"What does plumb do?","acceptedAnswer":{"@type":"Answer","text":"It answers questions about a spreadsheet in plain English by writing SQL, running it on DuckDB, and showing the query under every answer."}},{"@type":"Question","name":"How does plumb stop made-up numbers?","acceptedAnswer":{"@type":"Answer","text":"After the query runs, every number in the written answer is looked up in the rows that came back. If a number is not there, the text is replaced."}},{"@type":"Question","name":"What happens when the data cannot answer?","acceptedAnswer":{"@type":"Answer","text":"A planner sends each question one of five ways: answer, ask what an unclear term means, say what is missing, chat, or build a dashboard. If the columns cannot answer, plumb says so."}},{"@type":"Question","name":"How is the SQL kept safe?","acceptedAnswer":{"@type":"Answer","text":"Before any SQL runs, a guard parses it with sqlglot and checks it against the schema of the sheets you loaded."}},{"@type":"Question","name":"Can I try plumb?","acceptedAnswer":{"@type":"Answer","text":"Yes, at plumb.iamabhinay.com. The source is on GitHub at github.com/abhinay-hat/plumb."}}]}]}</script>
 </head>
-<body>
+<body class="is-post">
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="mark" href="/">Figures</a>
-  <nav aria-label="Site"><a href="/feed.xml">RSS</a><a href="https://www.iamabhinay.com">Abhinay Reddy Padidam ↗</a></nav>
+  <div class="wrap top-in">
+    <a class="brand" href="/"><b>Figures</b><span>by Abhinay Reddy Padidam</span></a>
+    <nav aria-label="Site">
+      <a href="/">Posts</a>
+      <a href="/about/">About</a>
+      <a class="sub" href="/feed.xml">Subscribe</a>
+    </nav>
+  </div>
 </header>
-<main>
-<article class="post">
-  <header>
-    <p class="kick"><a href="/">Figures</a> <span>FIG. 01</span></p>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<article class="wrap post">
+  <header class="post-head">
+    <p class="crumb"><a href="/">Figures</a> <span aria-hidden="true">/</span> FIG. 01</p>
     <h1>plumb won't write a number it can't find</h1>
     <p class="lede">Why every number in a plumb answer is checked against the rows the query returned, and why &quot;the data can't answer that&quot; is a real answer.</p>
-    <p class="meta"><time datetime="2026-12-05">5 Dec 2026</time> · 2 min read · plumb, LLMs, data</p>
+    <p class="byline"><span class="av" aria-hidden="true">ARP</span><span><a href="/about/">Abhinay Reddy Padidam</a><br><span class="meta"><time datetime="2026-12-05">5 December 2026</time> · 2 min read</span></span></p>
+    <p class="acts"><button type="button" class="share" data-title="plumb won't write a number it can't find">Share</button><a href="#h-src">How it was measured</a><span class="done" role="status" aria-live="polite"></span></p>
   </header>
-  <div class="prose">
+  <div class="post-body">
+    <aside class="side"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li><li><a href="#the-check-after-the-answer">The check after the answer</a></li><li><a href="#the-data-can39t-answer-that-is-an-answer">&quot;The data can&#39;t answer that&quot; is an answer</a></li><li><a href="#show-the-work">Show the work</a></li></ol></nav></aside>
+    <div class="col">
+      <p class="takeaway"><b>The short answer</b>An AI answer about data should only contain numbers the query actually returned, and &quot;the data can't answer that&quot; is a valid answer.</p>
+      <details class="toc-m"><summary>On this page · 4 sections</summary><ol><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li><li><a href="#the-check-after-the-answer">The check after the answer</a></li><li><a href="#the-data-can39t-answer-that-is-an-answer">&quot;The data can&#39;t answer that&quot; is an answer</a></li><li><a href="#show-the-work">Show the work</a></li></ol></details>
+      <figure class="fg"><div class="fg-scroll" tabindex="0" role="group" aria-label="Figure 1, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 1200 675" role="img" aria-labelledby="t-plumb-number-check" xmlns="http://www.w3.org/2000/svg"><title id="t-plumb-number-check">Figure 1. How a number gets into a plumb answer</title><defs><marker id="ah-plumb-number-check" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><g class=""><rect class="bx" x="30" y="70" width="190" height="90" rx="4"/><text x="125.0" y="110.0" class="b" text-anchor="middle">Your question</text><text x="125.0" y="138.0" class="s" text-anchor="middle">in plain English</text></g><g class="hi"><path class="ln" d="M220 115L300 115" marker-end="url(#ah-plumb-number-check)"/><text class="v" x="260.0" y="105.0" text-anchor="middle">goes to</text></g><g class="hi"><rect class="bx" x="300" y="60" width="230" height="110" rx="4"/><text x="415.0" y="110.0" class="b" text-anchor="middle">Planner</text><text x="415.0" y="138.0" class="s" text-anchor="middle">picks 1 of 5 routes</text></g><g class="hi"><path class="ln" d="M530 115L620 115" marker-end="url(#ah-plumb-number-check)"/><text class="v" x="575.0" y="105.0" text-anchor="middle">answer</text></g><g class="hi"><rect class="bx" x="620" y="70" width="230" height="90" rx="4"/><text x="735.0" y="110.0" class="b" text-anchor="middle">Model writes SQL</text><text x="735.0" y="138.0" class="s" text-anchor="middle">never the number</text></g><g class="hi"><path class="ln" d="M850 115L930 115" marker-end="url(#ah-plumb-number-check)"/><text class="v" x="890.0" y="105.0" text-anchor="middle">checked by</text></g><g class="hi"><rect class="bx" x="930" y="60" width="240" height="110" rx="4"/><text x="1050.0" y="110.0" class="b" text-anchor="middle">Guard (sqlglot)</text><text x="1050.0" y="138.0" class="s" text-anchor="middle">fits the loaded schema?</text></g><g class=""><rect class="bx" x="250" y="240" width="330" height="100" rx="4"/><text x="415.0" y="271.0" class="b" text-anchor="middle">Other 4 routes</text><text x="415.0" y="299.0" class="s" text-anchor="middle">ask back · say what is missing</text><text x="415.0" y="327.0" class="s" text-anchor="middle">chat · dashboard</text></g><path class="ln " d="M415 170L415 240" marker-end="url(#ah-plumb-number-check)"/><text class="v" x="425" y="212" text-anchor="start">no data question</text><g class="no"><rect class="bx" x="960" y="245" width="180" height="80" rx="4"/><text x="1050.0" y="280.0" class="b" text-anchor="middle">Never runs</text><text x="1050.0" y="308.0" class="s" text-anchor="middle">query refused</text></g><path class="ln no" d="M1050 170L1050 245" marker-end="url(#ah-plumb-number-check)"/><text class="v" x="1060" y="212" text-anchor="start">no</text><path class="ln hi" d="M990 170L990 205L800 205L800 400" marker-end="url(#ah-plumb-number-check)"/><text class="v hi-t" x="808" y="300" text-anchor="start">yes</text><g class="hi"><rect class="bx" x="640" y="400" width="320" height="90" rx="4"/><text x="800.0" y="440.0" class="b" text-anchor="middle">DuckDB runs it</text><text x="800.0" y="468.0" class="s" text-anchor="middle">rows come back</text></g><g class="hi"><path class="ln" d="M640 445L560 445" marker-end="url(#ah-plumb-number-check)"/><text class="v" x="600.0" y="435.0" text-anchor="middle">model writes</text></g><g class="hi"><rect class="bx" x="300" y="400" width="260" height="90" rx="4"/><text x="430.0" y="440.0" class="b" text-anchor="middle">Answer text</text><text x="430.0" y="468.0" class="s" text-anchor="middle">in plain English</text></g><path class="ln hi" d="M430 490L430 560" marker-end="url(#ah-plumb-number-check)"/><g class="hi"><rect class="bx" x="250" y="560" width="360" height="95" rx="4"/><text x="430.0" y="602.5" class="b" text-anchor="middle">Number check</text><text x="430.0" y="630.5" class="s" text-anchor="middle">every number in the rows?</text></g><g class="hi"><path class="ln" d="M610 607L700 607" marker-end="url(#ah-plumb-number-check)"/><text class="v" x="655.0" y="597.0" text-anchor="middle">yes</text></g><g class="hi"><rect class="bx" x="700" y="565" width="300" height="85" rx="4"/><text x="850.0" y="602.5" class="b" text-anchor="middle">Answer + the SQL</text><text x="850.0" y="630.5" class="s" text-anchor="middle">shown together</text></g><path class="ln no" d="M250 607L190 607L190 520" marker-end="url(#ah-plumb-number-check)"/><g class="no"><rect class="bx" x="30" y="430" width="200" height="90" rx="4"/><text x="130.0" y="470.0" class="b" text-anchor="middle">Text replaced</text><text x="130.0" y="498.0" class="s" text-anchor="middle">number not shown</text></g><text class="v" x="200" y="640" text-anchor="end">no</text></svg></div><p class="fg-hint" aria-hidden="true">Scroll sideways to see the whole figure →</p><figcaption><b>Figure 1.</b> How a number gets into a plumb answer. Every number reaches the answer through SQL, and stays only if the number check finds it in the rows.</figcaption></figure>
+      <div class="prose">
 <p>Ask a spreadsheet a question in English and a language model will happily answer. The trouble is that the answer reads just as well whether or not the number in it is real. A total off by a few rows, a percentage worked out from the wrong column, a figure the model filled in on its own: in a tidy sentence they all look the same.</p>
 <p>So when I built plumb, I set one rule before anything else. plumb never writes a number it can&#39;t find in the data.</p>
-<h2>Where the numbers come from</h2>
+<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
 <p>Every sheet you load becomes a table in one DuckDB database. When you ask a question, the model does not answer it directly. It writes SQL, and that SQL is the only way a number gets into the answer.</p>
 <p>Before the SQL runs, a guard parses it with sqlglot and checks it against the schema. A query that does not fit the tables you actually loaded never touches the data.</p>
-<h2>The check after the answer</h2>
+<h2 id="the-check-after-the-answer">The check after the answer</h2>
 <p>The query runs and the rows come back. Then the model writes the answer in plain English, and this is the step I trust least, because this is where a model rounds, adds things up in its head, or fills a gap.</p>
 <p>So the written answer goes through one more check. Every number in the text is looked up in the rows that came back. If a number isn&#39;t there, the text is replaced. You never see a sentence with a figure the query did not produce.</p>
 <p>It is a blunt check, and that is the point. It does not try to judge whether the prose is good. It asks one question anyone can verify: is this number in the result?</p>
-<h2>&quot;The data can&#39;t answer that&quot; is an answer</h2>
+<h2 id="the-data-can39t-answer-that-is-an-answer">&quot;The data can&#39;t answer that&quot; is an answer</h2>
 <p>Not every question should become a query. A planner sends each one down one of five routes: answer it, ask back what an unclear term means, say what the data is missing, just chat, or build a dashboard of several panels.</p>
 <p>The two quiet routes matter as much as the loud one. If the sheet has revenue but no costs and you ask for profit, the honest reply is that the columns can&#39;t answer it, not a number that sounds right.</p>
-<h2>Show the work</h2>
+<h2 id="show-the-work">Show the work</h2>
 <p>The SQL is shown under every answer. Charts come back as Vega-Lite and pass their own guard. If you doubt an answer, you can read exactly what ran and check it yourself.</p>
 <p>That is the idea behind most of what I build: a system that does the work should also show it. A number you can trace back to the rows is worth more than a fluent paragraph you have to take on trust.</p>
 <p>You can try plumb at <a href="https://plumb.iamabhinay.com">plumb.iamabhinay.com</a>. The source is on <a href="https://github.com/abhinay-hat/plumb">GitHub</a>.</p>
 
-  </div>
-  <section class="qa" aria-labelledby="h-qa">
-  <h2 id="h-qa">Questions about FIG. 01</h2>
+      </div>
+      <p class="chips" aria-label="Topics"><span>plumb</span><span>LLMs</span><span>data</span></p>
+      <section class="sources" aria-labelledby="h-src"><h2 id="h-src">How this was measured</h2><ul><li><a href="https://plumb.iamabhinay.com">Try it live</a></li><li><a href="https://github.com/abhinay-hat/plumb">Read the code</a></li><li>Routing eval: 27 of 30 test questions took the right route (20 September 2026, before the October changes)</li><li><a href="https://www.iamabhinay.com/project/plumb">Project page with the system diagram</a></li></ul></section>
+      <section class="author" aria-label="About the author"><span class="av lg" aria-hidden="true">ARP</span><div><p class="name">Written by Abhinay Reddy Padidam</p><p>Product AI Engineer in Hyderabad, India. Founding AI engineer at Delta Analytics (crawlers across 12 marketplaces, 22 purchase-order extractors in production since January 2025), now an AI Product Engineer at ASBL. He builds systems like plumb, Voice-Dub and DocuMind, and has shipped work for 11 brands.</p><p class="links"><a href="https://www.iamabhinay.com">Portfolio</a><a href="https://www.iamabhinay.com/build">Work with him</a><a href="https://github.com/abhinay-hat">GitHub</a><a href="https://www.linkedin.com/in/abhinay-padidam">LinkedIn</a></p></div></section>
+      <section class="qa" aria-labelledby="h-qa">
+  <h2 id="h-qa">Questions about this post</h2>
   <details><summary>What does plumb do?</summary><p>It answers questions about a spreadsheet in plain English by writing SQL, running it on DuckDB, and showing the query under every answer.</p></details>
   <details><summary>How does plumb stop made-up numbers?</summary><p>After the query runs, every number in the written answer is looked up in the rows that came back. If a number is not there, the text is replaced.</p></details>
   <details><summary>What happens when the data cannot answer?</summary><p>A planner sends each question one of five ways: answer, ask what an unclear term means, say what is missing, chat, or build a dashboard. If the columns cannot answer, plumb says so.</p></details>
   <details><summary>How is the SQL kept safe?</summary><p>Before any SQL runs, a guard parses it with sqlglot and checks it against the schema of the sheets you loaded.</p></details>
   <details><summary>Can I try plumb?</summary><p>Yes, at plumb.iamabhinay.com. The source is on GitHub at github.com/abhinay-hat/plumb.</p></details>
 </section>
-  <nav class="pager" aria-label="More figures"><span></span><a class="nx" href="/q8-beat-4-bit/"><span>FIG. 02</span>On a 2019 phone, 4-bit wasn't faster</a></nav>
+      <p class="fix">Spotted a wrong number? <a href="mailto:abhinaypadidam97@gmail.com?subject=Correction%3A%20plumb%20won't%20write%20a%20number%20it%20can't%20find">Tell me</a> and it will be corrected, with a dated note.</p>
+      <nav class="pager" aria-label="More posts"><span></span><a class="nx" href="/q8-beat-4-bit/"><span>Newer · FIG. 02 →</span>On a 2019 phone, <span class="nw">4-bit</span> wasn't faster</a></nav>
+    </div>
+  </div>
 </article>
 </main>
 <footer class="foot">
-  <p><b>Figures</b> is written by <a href="https://www.iamabhinay.com">Abhinay Reddy Padidam</a>, Product AI Engineer in Hyderabad, India, who builds AI systems like plumb, Voice-Dub and DocuMind.</p>
-  <p class="go"><a href="https://www.iamabhinay.com/build">Let's build with him: a full-time role, consulting, or a freelance project</a><a href="mailto:abhinaypadidam97@gmail.com">abhinaypadidam97@gmail.com</a><a href="/feed.xml">RSS</a></p>
-  <p class="gen">The drawing on this site was generated with Magnific. It is not a photo.</p>
+  <div class="wrap foot-in">
+    <div class="who"><span class="av" aria-hidden="true">ARP</span><p><b>Abhinay Reddy Padidam</b><br>Product AI Engineer in Hyderabad, India. Founding AI engineer at Delta Analytics (crawlers across 12 marketplaces, 22 purchase-order extractors in production since January 2025), now an AI Product Engineer at ASBL. He builds systems like plumb, Voice-Dub and DocuMind, and has shipped work for 11 brands.</p></div>
+    <div class="cols">
+      <p><b>Read</b><a href="/">All posts</a><a href="/about/">About Figures</a><a href="/feed.xml">RSS feed</a></p>
+      <p><b>Work with him</b><a href="https://www.iamabhinay.com">Portfolio</a><a href="https://www.iamabhinay.com/build">Let's build: a full-time role, consulting, or a freelance project</a><a href="mailto:abhinaypadidam97@gmail.com">abhinaypadidam97@gmail.com</a></p>
+      <p><b>Elsewhere</b><a href="https://github.com/abhinay-hat">GitHub</a><a href="https://www.linkedin.com/in/abhinay-padidam">LinkedIn</a></p>
+    </div>
+    <p class="fine">Written by Abhinay Reddy Padidam. The drawing on the home page was generated with Magnific; it is not a photo. Spotted a wrong number? <a href="mailto:abhinaypadidam97@gmail.com?subject=Correction">Tell me</a> and the post will be corrected, with a dated note.</p>
+  </div>
 </footer>
+<script>
+document.querySelector('.share')?.addEventListener('click', async e => {
+  const b = e.currentTarget, done = document.querySelector('.done'), url = location.href.split('#')[0]
+  try {
+    if (navigator.share) { await navigator.share({ title: b.dataset.title, url }); return }
+    await navigator.clipboard.writeText(url); done.textContent = 'Link copied'
+  } catch { done.textContent = navigator.share ? '' : 'Copy the address bar to share' }
+  setTimeout(() => { done.textContent = '' }, 2500)
+})
+</script>
 </body>
 </html>

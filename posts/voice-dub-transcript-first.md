@@ -10,6 +10,11 @@ qa: Why check the transcript first? | Every later step trusts the transcript. A 
 qa: Which models does it use? | faster-whisper large-v3 for the transcript, pyannote for who is speaking, SeamlessM4T v2 for translation, XTTS-v2 for the cloned voices, and LatentSync 1.6 for the lips, with Wav2Lip as a fallback.
 qa: How does it keep the dub in sync? | SeamlessM4T v2 keeps the translation whose length best fits the original timing, within 10%, and XTTS-v2 matches each speaker's speed to within 5%.
 qa: What are its limits? | XTTS-v2 is licensed for non-commercial use only, and speed work, batch runs and polish are not done yet.
+takeaway: Put the human check at the first step whose output a person can read. In dubbing, that is the transcript.
+source: Read the code | https://github.com/abhinay-hat/Voice-Dub
+source: Built January to February 2026 on one RTX 5090 (32 GB)
+source: Project page with the system diagram | https://www.iamabhinay.com/project/voicedub
+caption: The Voice-Dub pipeline. It stops after the transcript, the first output a person can read, so errors are fixed before they spread.
 draft: false
 ---
 

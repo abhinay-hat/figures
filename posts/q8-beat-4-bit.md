@@ -10,6 +10,12 @@ qa: On what device? | A Realme 3 Pro from 2019 with a Snapdragon 710, CPU only, 
 qa: Was 4-bit faster than 8-bit? | No. Q4_0 ran at 32.8 tokens a second and Q8_0 at 32.5, and Q4_0 got six points fewer commands right (82.7% against 88.7%).
 qa: Which build shipped, and why? | Q8_0: the most accurate build (88.7%), about half the size of BF16 (278 MB against 518 MB) and about four times its speed (32.5 against 7.9 tokens a second).
 qa: What is the lesson? | Treat quantization rules of thumb as a starting point. Measure on the device your users hold, with the task the model actually does.
+takeaway: On a 2019 phone CPU, 4-bit quantization was no faster than 8-bit and less accurate, so the 8-bit build shipped.
+source: Measured in October 2026 on 150 held-out commands
+source: Phone: Realme 3 Pro (Snapdragon 710), CPU only, 6 threads
+source: Model: FunctionGemma 270M with a rank-16 LoRA, trained on a free Colab T4, converted to GGUF
+source: The full table on the Lab page | https://www.iamabhinay.com/lab
+caption: Speed against accuracy for all eight builds on the phone. No 4-bit build ran meaningfully faster than Q8_0 (32.5 tokens a second), and every one got fewer commands right.
 draft: false
 ---
 

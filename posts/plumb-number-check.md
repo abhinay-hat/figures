@@ -10,6 +10,12 @@ qa: How does plumb stop made-up numbers? | After the query runs, every number in
 qa: What happens when the data cannot answer? | A planner sends each question one of five ways: answer, ask what an unclear term means, say what is missing, chat, or build a dashboard. If the columns cannot answer, plumb says so.
 qa: How is the SQL kept safe? | Before any SQL runs, a guard parses it with sqlglot and checks it against the schema of the sheets you loaded.
 qa: Can I try plumb? | Yes, at plumb.iamabhinay.com. The source is on GitHub at github.com/abhinay-hat/plumb.
+takeaway: An AI answer about data should only contain numbers the query actually returned, and "the data can't answer that" is a valid answer.
+source: Try it live | https://plumb.iamabhinay.com
+source: Read the code | https://github.com/abhinay-hat/plumb
+source: Routing eval: 27 of 30 test questions took the right route (20 September 2026, before the October changes)
+source: Project page with the system diagram | https://www.iamabhinay.com/project/plumb
+caption: How a number gets into a plumb answer. Every number reaches the answer through SQL, and stays only if the number check finds it in the rows.
 draft: false
 ---
 

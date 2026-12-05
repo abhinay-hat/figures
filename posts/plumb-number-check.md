@@ -4,6 +4,12 @@ date: 2026-12-05
 summary: Why every number in a plumb answer is checked against the rows the query returned, and why "the data can't answer that" is a real answer.
 tags: plumb, LLMs, data
 fig: 1
+description: Every number in a plumb answer is checked against the rows the query returned, and saying the data cannot answer counts as a real answer.
+qa: What does plumb do? | It answers questions about a spreadsheet in plain English by writing SQL, running it on DuckDB, and showing the query under every answer.
+qa: How does plumb stop made-up numbers? | After the query runs, every number in the written answer is looked up in the rows that came back. If a number is not there, the text is replaced.
+qa: What happens when the data cannot answer? | A planner sends each question one of five ways: answer, ask what an unclear term means, say what is missing, chat, or build a dashboard. If the columns cannot answer, plumb says so.
+qa: How is the SQL kept safe? | Before any SQL runs, a guard parses it with sqlglot and checks it against the schema of the sheets you loaded.
+qa: Can I try plumb? | Yes, at plumb.iamabhinay.com. The source is on GitHub at github.com/abhinay-hat/plumb.
 draft: false
 ---
 

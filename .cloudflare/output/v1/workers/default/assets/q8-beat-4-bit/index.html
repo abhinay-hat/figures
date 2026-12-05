@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On a 2019 phone, 4-bit wasn't faster | Figures</title>
-<meta name="description" content="I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.">
+<meta name="description" content="Eight quantization levels of a fine-tuned FunctionGemma 270M, measured on a 2019 phone: 8-bit kept full accuracy at 4x BF16 speed, and 4-bit bought nothing.">
 <meta name="author" content="Abhinay Reddy Padidam">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://figures.iamabhinay.com/q8-beat-4-bit/">
@@ -13,7 +13,7 @@
 <meta property="article:published_time" content="2026-12-05T00:00:00+05:30">
 <meta property="og:site_name" content="Figures">
 <meta property="og:title" content="On a 2019 phone, 4-bit wasn't faster | Figures">
-<meta property="og:description" content="I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.">
+<meta property="og:description" content="Eight quantization levels of a fine-tuned FunctionGemma 270M, measured on a 2019 phone: 8-bit kept full accuracy at 4x BF16 speed, and 4-bit bought nothing.">
 <meta property="og:url" content="https://figures.iamabhinay.com/q8-beat-4-bit/">
 <meta property="og:image" content="https://figures.iamabhinay.com/og.png">
 <meta property="og:locale" content="en_IN">
@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#F2F2EE">
 <link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"One real problem per figure: the system built to solve it, and what was measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/q8-beat-4-bit/#post","headline":"On a 2019 phone, 4-bit wasn't faster","description":"I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/q8-beat-4-bit/","wordCount":366,"keywords":"models, quantization, phones","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/art/figures.webp"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"worksFor":{"@id":"https://www.iamabhinay.com/#asbl"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Organization","@id":"https://www.iamabhinay.com/#asbl","name":"ASBL","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}},{"@type":"Organization","@id":"https://www.iamabhinay.com/#delta","name":"Delta Analytics","url":"https://deltaanalytics.ai"},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"One real problem per figure: the system built to solve it, and what was measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/q8-beat-4-bit/#post","headline":"On a 2019 phone, 4-bit wasn't faster","description":"I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/q8-beat-4-bit/","wordCount":366,"keywords":"models, quantization, phones","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/art/figures.webp"},{"@type":"FAQPage","@id":"https://figures.iamabhinay.com/q8-beat-4-bit/#faq","mainEntity":[{"@type":"Question","name":"Which model was measured?","acceptedAnswer":{"@type":"Answer","text":"FunctionGemma 270M, fine-tuned with a rank-16 LoRA on a free Colab T4 to turn spoken phone commands into tool calls, then converted to GGUF."}},{"@type":"Question","name":"On what device?","acceptedAnswer":{"@type":"Answer","text":"A Realme 3 Pro from 2019 with a Snapdragon 710, CPU only, 6 threads, answering the same 150 held-out commands at each of eight quantization levels."}},{"@type":"Question","name":"Was 4-bit faster than 8-bit?","acceptedAnswer":{"@type":"Answer","text":"No. Q4_0 ran at 32.8 tokens a second and Q8_0 at 32.5, and Q4_0 got six points fewer commands right (82.7% against 88.7%)."}},{"@type":"Question","name":"Which build shipped, and why?","acceptedAnswer":{"@type":"Answer","text":"Q8_0: the most accurate build (88.7%), about half the size of BF16 (278 MB against 518 MB) and about four times its speed (32.5 against 7.9 tokens a second)."}},{"@type":"Question","name":"What is the lesson?","acceptedAnswer":{"@type":"Answer","text":"Treat quantization rules of thumb as a starting point. Measure on the device your users hold, with the task the model actually does."}}]}]}</script>
 </head>
 <body>
 <header class="top">
@@ -110,11 +110,19 @@
 <p>The lesson is the boring one. A rule of thumb about quantization is a starting point, not an answer. Measure on the device your users actually hold, with the task the model actually does.</p>
 
   </div>
+  <section class="qa" aria-labelledby="h-qa">
+  <h2 id="h-qa">Questions about FIG. 02</h2>
+  <details><summary>Which model was measured?</summary><p>FunctionGemma 270M, fine-tuned with a rank-16 LoRA on a free Colab T4 to turn spoken phone commands into tool calls, then converted to GGUF.</p></details>
+  <details><summary>On what device?</summary><p>A Realme 3 Pro from 2019 with a Snapdragon 710, CPU only, 6 threads, answering the same 150 held-out commands at each of eight quantization levels.</p></details>
+  <details><summary>Was 4-bit faster than 8-bit?</summary><p>No. Q4_0 ran at 32.8 tokens a second and Q8_0 at 32.5, and Q4_0 got six points fewer commands right (82.7% against 88.7%).</p></details>
+  <details><summary>Which build shipped, and why?</summary><p>Q8_0: the most accurate build (88.7%), about half the size of BF16 (278 MB against 518 MB) and about four times its speed (32.5 against 7.9 tokens a second).</p></details>
+  <details><summary>What is the lesson?</summary><p>Treat quantization rules of thumb as a starting point. Measure on the device your users hold, with the task the model actually does.</p></details>
+</section>
   <nav class="pager" aria-label="More figures"><a href="/plumb-number-check/"><span>FIG. 01</span>plumb won't write a number it can't find</a><a class="nx" href="/voice-dub-transcript-first/"><span>FIG. 03</span>Voice-Dub makes you read the transcript first</a></nav>
 </article>
 </main>
 <footer class="foot">
-  <p><b>Figures</b> is written by <a href="https://www.iamabhinay.com">Abhinay Reddy Padidam</a>, Product AI Engineer in Hyderabad, India.</p>
+  <p><b>Figures</b> is written by <a href="https://www.iamabhinay.com">Abhinay Reddy Padidam</a>, Product AI Engineer in Hyderabad, India, who builds AI systems like plumb, Voice-Dub and DocuMind.</p>
   <p class="go"><a href="https://www.iamabhinay.com/build">Build something with him</a><a href="mailto:abhinaypadidam97@gmail.com">abhinaypadidam97@gmail.com</a><a href="/feed.xml">RSS</a></p>
   <p class="gen">The drawing on this site was generated with Magnific. It is not a photo.</p>
 </footer>

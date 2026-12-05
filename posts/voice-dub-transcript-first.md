@@ -4,6 +4,12 @@ date: 2026-12-05
 summary: In a dubbing pipeline, a wrong word in the transcript becomes a wrong translation, a cloned voice saying it, and lips redrawn to match. So the one human check sits before all of that.
 tags: Voice-Dub, speech, pipelines
 fig: 3
+description: In a dubbing pipeline, a misheard word becomes a wrong translation in a cloned voice with matching lips. So Voice-Dub puts its one human check first.
+qa: What does Voice-Dub do? | It dubs a video into English in each speaker's own cloned voice and redraws the lips to match, with open-source models on one local GPU.
+qa: Why check the transcript first? | Every later step trusts the transcript. A misheard word gets translated, spoken in a cloned voice and lip-synced, so the error only gets harder to spot. Fixing it in the transcript takes seconds.
+qa: Which models does it use? | faster-whisper large-v3 for the transcript, pyannote for who is speaking, SeamlessM4T v2 for translation, XTTS-v2 for the cloned voices, and LatentSync 1.6 for the lips, with Wav2Lip as a fallback.
+qa: How does it keep the dub in sync? | SeamlessM4T v2 keeps the translation whose length best fits the original timing, within 10%, and XTTS-v2 matches each speaker's speed to within 5%.
+qa: What are its limits? | XTTS-v2 is licensed for non-commercial use only, and speed work, batch runs and polish are not done yet.
 draft: false
 ---
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voice-Dub makes you read the transcript first | Figures</title>
-<meta name="description" content="In a dubbing pipeline, a wrong word in the transcript becomes a wrong translation, a cloned voice saying it, and lips redrawn to match. So the one human check sits before all of that.">
+<meta name="description" content="In a dubbing pipeline, a misheard word becomes a wrong translation in a cloned voice with matching lips. So Voice-Dub puts its one human check first.">
 <meta name="author" content="Abhinay Reddy Padidam">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://figures.iamabhinay.com/voice-dub-transcript-first/">
@@ -13,7 +13,7 @@
 <meta property="article:published_time" content="2026-12-05T00:00:00+05:30">
 <meta property="og:site_name" content="Figures">
 <meta property="og:title" content="Voice-Dub makes you read the transcript first | Figures">
-<meta property="og:description" content="In a dubbing pipeline, a wrong word in the transcript becomes a wrong translation, a cloned voice saying it, and lips redrawn to match. So the one human check sits before all of that.">
+<meta property="og:description" content="In a dubbing pipeline, a misheard word becomes a wrong translation in a cloned voice with matching lips. So Voice-Dub puts its one human check first.">
 <meta property="og:url" content="https://figures.iamabhinay.com/voice-dub-transcript-first/">
 <meta property="og:image" content="https://figures.iamabhinay.com/og.png">
 <meta property="og:locale" content="en_IN">
@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#F2F2EE">
 <link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"One real problem per figure: the system built to solve it, and what was measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/voice-dub-transcript-first/#post","headline":"Voice-Dub makes you read the transcript first","description":"In a dubbing pipeline, a wrong word in the transcript becomes a wrong translation, a cloned voice saying it, and lips redrawn to match. So the one human check sits before all of that.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/voice-dub-transcript-first/","wordCount":338,"keywords":"Voice-Dub, speech, pipelines","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/art/figures.webp"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"worksFor":{"@id":"https://www.iamabhinay.com/#asbl"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Organization","@id":"https://www.iamabhinay.com/#asbl","name":"ASBL","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}},{"@type":"Organization","@id":"https://www.iamabhinay.com/#delta","name":"Delta Analytics","url":"https://deltaanalytics.ai"},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"One real problem per figure: the system built to solve it, and what was measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/voice-dub-transcript-first/#post","headline":"Voice-Dub makes you read the transcript first","description":"In a dubbing pipeline, a wrong word in the transcript becomes a wrong translation, a cloned voice saying it, and lips redrawn to match. So the one human check sits before all of that.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/voice-dub-transcript-first/","wordCount":338,"keywords":"Voice-Dub, speech, pipelines","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/art/figures.webp"},{"@type":"FAQPage","@id":"https://figures.iamabhinay.com/voice-dub-transcript-first/#faq","mainEntity":[{"@type":"Question","name":"What does Voice-Dub do?","acceptedAnswer":{"@type":"Answer","text":"It dubs a video into English in each speaker's own cloned voice and redraws the lips to match, with open-source models on one local GPU."}},{"@type":"Question","name":"Why check the transcript first?","acceptedAnswer":{"@type":"Answer","text":"Every later step trusts the transcript. A misheard word gets translated, spoken in a cloned voice and lip-synced, so the error only gets harder to spot. Fixing it in the transcript takes seconds."}},{"@type":"Question","name":"Which models does it use?","acceptedAnswer":{"@type":"Answer","text":"faster-whisper large-v3 for the transcript, pyannote for who is speaking, SeamlessM4T v2 for translation, XTTS-v2 for the cloned voices, and LatentSync 1.6 for the lips, with Wav2Lip as a fallback."}},{"@type":"Question","name":"How does it keep the dub in sync?","acceptedAnswer":{"@type":"Answer","text":"SeamlessM4T v2 keeps the translation whose length best fits the original timing, within 10%, and XTTS-v2 matches each speaker's speed to within 5%."}},{"@type":"Question","name":"What are its limits?","acceptedAnswer":{"@type":"Answer","text":"XTTS-v2 is licensed for non-commercial use only, and speed work, batch runs and polish are not done yet."}}]}]}</script>
 </head>
 <body>
 <header class="top">
@@ -53,11 +53,19 @@
 <p>The general rule I took from it: in any pipeline where each step trusts the one before, put the human check at the first step whose output a person can read.</p>
 
   </div>
+  <section class="qa" aria-labelledby="h-qa">
+  <h2 id="h-qa">Questions about FIG. 03</h2>
+  <details><summary>What does Voice-Dub do?</summary><p>It dubs a video into English in each speaker's own cloned voice and redraws the lips to match, with open-source models on one local GPU.</p></details>
+  <details><summary>Why check the transcript first?</summary><p>Every later step trusts the transcript. A misheard word gets translated, spoken in a cloned voice and lip-synced, so the error only gets harder to spot. Fixing it in the transcript takes seconds.</p></details>
+  <details><summary>Which models does it use?</summary><p>faster-whisper large-v3 for the transcript, pyannote for who is speaking, SeamlessM4T v2 for translation, XTTS-v2 for the cloned voices, and LatentSync 1.6 for the lips, with Wav2Lip as a fallback.</p></details>
+  <details><summary>How does it keep the dub in sync?</summary><p>SeamlessM4T v2 keeps the translation whose length best fits the original timing, within 10%, and XTTS-v2 matches each speaker's speed to within 5%.</p></details>
+  <details><summary>What are its limits?</summary><p>XTTS-v2 is licensed for non-commercial use only, and speed work, batch runs and polish are not done yet.</p></details>
+</section>
   <nav class="pager" aria-label="More figures"><a href="/q8-beat-4-bit/"><span>FIG. 02</span>On a 2019 phone, 4-bit wasn't faster</a></nav>
 </article>
 </main>
 <footer class="foot">
-  <p><b>Figures</b> is written by <a href="https://www.iamabhinay.com">Abhinay Reddy Padidam</a>, Product AI Engineer in Hyderabad, India.</p>
+  <p><b>Figures</b> is written by <a href="https://www.iamabhinay.com">Abhinay Reddy Padidam</a>, Product AI Engineer in Hyderabad, India, who builds AI systems like plumb, Voice-Dub and DocuMind.</p>
   <p class="go"><a href="https://www.iamabhinay.com/build">Build something with him</a><a href="mailto:abhinaypadidam97@gmail.com">abhinaypadidam97@gmail.com</a><a href="/feed.xml">RSS</a></p>
   <p class="gen">The drawing on this site was generated with Magnific. It is not a photo.</p>
 </footer>

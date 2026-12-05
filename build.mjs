@@ -25,11 +25,16 @@ const posts = readdirSync(resolve(DIR, 'posts')).filter(f => f.endsWith('.md')).
   const m = readFileSync(resolve(DIR, 'posts', f), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
   if (!m) throw new Error(`posts/${f}: no front matter`)
   const meta = {}
-  for (const line of m[1].split('\n')) { const kv = line.match(/^(\w+):\s*(.*)$/); if (kv) meta[kv[1]] = kv[2].trim() }
+  const qa = []
+  for (const line of m[1].split('\n')) {
+    const kv = line.match(/^(\w+):\s*(.*)$/); if (!kv) continue
+    if (kv[1] === 'qa') qa.push(kv[2].split(' | ').map(t => t.trim())) // qa: Question? | Answer
+    else meta[kv[1]] = kv[2].trim()
+  }
   for (const k of ['title', 'date', 'summary', 'fig']) if (!meta[k]) throw new Error(`posts/${f}: front matter needs ${k}`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`posts/${f}: date must be YYYY-MM-DD`)
   const words = m[2].split(/\s+/).filter(Boolean).length
-  return { slug: f.replace(/\.md$/, ''), ...meta, fig: Number(meta.fig), draft: meta.draft === 'true',
+  return { slug: f.replace(/\.md$/, ''), ...meta, qa, description: meta.description || meta.summary, fig: Number(meta.fig), draft: meta.draft === 'true',
     tags: (meta.tags || '').split(',').map(t => t.trim()).filter(Boolean), html: marked.parse(m[2], { async: false }),
     words, mins: Math.max(1, Math.round(words / 220)) }
 }).filter(p => !p.draft).sort((a, b) => b.fig - a.fig)
@@ -37,7 +42,11 @@ const posts = readdirSync(resolve(DIR, 'posts')).filter(f => f.endsWith('.md')).
 /* structured data: the same person as on iamabhinay.com, so search engines and AI assistants join the two sites */
 const person = { '@type': 'Person', '@id': `${HOME}/#person`, name: NAME, url: HOME, jobTitle: 'Product AI Engineer',
   address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' },
-  sameAs: ['https://github.com/abhinay-hat', 'https://www.linkedin.com/in/abhinay-padidam', HOME] }
+  worksFor: { '@id': `${HOME}/#asbl` }, sameAs: ['https://github.com/abhinay-hat', 'https://www.linkedin.com/in/abhinay-padidam', HOME] }
+const orgs = [
+  { '@type': 'Organization', '@id': `${HOME}/#asbl`, name: 'ASBL', address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' } },
+  { '@type': 'Organization', '@id': `${HOME}/#delta`, name: 'Delta Analytics', url: 'https://deltaanalytics.ai' },
+]
 const blogNode = { '@type': 'Blog', '@id': `${SITE}/#blog`, name: 'Figures', url: SITE, description: LEDE, inLanguage: 'en', author: { '@id': `${HOME}/#person` } }
 const posting = p => ({ '@type': 'BlogPosting', '@id': `${SITE}/${p.slug}/#post`, headline: p.title, description: p.summary,
   datePublished: p.date, dateModified: p.date, url: `${SITE}/${p.slug}/`, wordCount: p.words, keywords: p.tags.join(', '),
@@ -48,14 +57,21 @@ const QA = [
   ['What is Figures?', `${NAME}'s writing. Each figure is one real problem, the system he built to solve it, and what he measured.`],
   ['Why is it called Figures?', 'The posts are numbered like the drawings in a patent, FIG. 01, FIG. 02, matching the drawings on his portfolio. Figures also means numbers, and every post reports what was measured.'],
   ['Who writes it?', `${NAME}, a Product AI Engineer in Hyderabad, India, who builds the systems the posts are about. His work is at ${HOME}.`],
+  ['What does it cover?', 'The systems behind his work: questions over spreadsheets (plumb), speech and dubbing (Voice-Dub), document extraction (DocuMind), small models on phones, coding agents, and marketplace data pipelines.'],
+  ['Who is it for?', 'Engineers building AI systems, and the people who hire them.'],
   ['Why trust the numbers?', 'Each figure says where its numbers come from: the test set, the device, the model and the date it was measured, and what was not checked.'],
   ['How do I follow it?', `With the RSS feed at ${SITE}/feed.xml.`],
 ]
-const faq = { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: QA.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+const faqLd = (id, qa) => ({ '@type': 'FAQPage', '@id': id, mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
+const faqHtml = (title, qa) => `<section class="qa" aria-labelledby="h-qa">
+  <h2 id="h-qa">${esc(title)}</h2>
+  ${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+</section>`
+const faq = faqLd(`${SITE}/#faq`, QA)
 
 function page({ path, title, desc, graph, article, body }) {
   const url = SITE + path
-  const ld = { '@context': 'https://schema.org', '@graph': [person, blogNode, ...graph] }
+  const ld = { '@context': 'https://schema.org', '@graph': [person, ...orgs, blogNode, ...graph] }
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,7 +109,7 @@ function page({ path, title, desc, graph, article, body }) {
 ${body}
 </main>
 <footer class="foot">
-  <p><b>Figures</b> is written by <a href="${HOME}">${NAME}</a>, Product AI Engineer in Hyderabad, India.</p>
+  <p><b>Figures</b> is written by <a href="${HOME}">${NAME}</a>, Product AI Engineer in Hyderabad, India, who builds AI systems like plumb, Voice-Dub and DocuMind.</p>
   <p class="go"><a href="${HOME}/build">Build something with him</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="/feed.xml">RSS</a></p>
   <p class="gen">The drawing on this site was generated with Magnific. It is not a photo.</p>
 </footer>
@@ -118,21 +134,20 @@ const index = page({
   <img class="art" src="/art/figures.webp" alt="" aria-hidden="true" width="900" height="1125">
   <h1>Figures</h1>
   <p class="lede">Numbered like the drawings in a patent. Each figure is one real problem, the system I built to solve it, and what I measured. Written for engineers and the people who hire them.</p>
+  <p class="how">Every figure follows the same order: the problem, the system built for it, what was measured and on what device or data, and what is not done yet. The numbers come with their source.</p>
   <p class="by">By <a href="${HOME}">${NAME}</a>, Product AI Engineer, Hyderabad</p>
 </section>
 <ol class="list" aria-label="All figures">
 ${posts.map(row).join('\n')}
 </ol>
-<section class="qa" aria-labelledby="h-qa">
-  <h2 id="h-qa">Questions about Figures</h2>
-  ${QA.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
-</section>`,
+${faqHtml('Questions about Figures', QA)}`,
 })
 
 const post = (p, i) => {
   const older = posts[i + 1], newer = posts[i - 1]
   return page({
-    path: `/${p.slug}/`, title: `${p.title} | Figures`, desc: p.summary, article: p.date, graph: [posting(p)],
+    path: `/${p.slug}/`, title: `${p.title} | Figures`, desc: p.description, article: p.date,
+    graph: [posting(p), ...(p.qa.length ? [faqLd(`${SITE}/${p.slug}/#faq`, p.qa)] : [])],
     body: `<article class="post">
   <header>
     <p class="kick"><a href="/">Figures</a> <span>${figNo(p.fig)}</span></p>
@@ -143,6 +158,7 @@ const post = (p, i) => {
   <div class="prose">
 ${p.html}
   </div>
+  ${p.qa.length ? faqHtml(`Questions about ${figNo(p.fig)}`, p.qa) : ''}
   <nav class="pager" aria-label="More figures">${older ? `<a href="/${older.slug}/"><span>${figNo(older.fig)}</span>${esc(older.title)}</a>` : '<span></span>'}${newer ? `<a class="nx" href="/${newer.slug}/"><span>${figNo(newer.fig)}</span>${esc(newer.title)}</a>` : ''}</nav>
 </article>`,
   })

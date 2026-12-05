@@ -92,3 +92,5 @@ main{padding:0 var(--pad)}
 .nw{white-space:nowrap}
 .hero .how{font-size:clamp(17px,1.25vw,19px);line-height:1.45;max-width:54ch}
 .post .qa{padding-top:clamp(24px,4vh,40px)}
+.top nav a,.foot .go a{min-width:44px;justify-content:center}
+.kick a{display:inline-flex;align-items:center;min-height:44px}

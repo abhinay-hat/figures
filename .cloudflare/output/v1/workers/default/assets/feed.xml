@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Figures, by Abhinay Reddy Padidam</title>
+    <link>https://figures.iamabhinay.com/</link>
+    <atom:link href="https://figures.iamabhinay.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>One real problem per figure: the system built to solve it, and what was measured.</description>
+    <language>en-IN</language>
+    <item>
+      <title>FIG. 03: Voice-Dub makes you read the transcript first</title>
+      <link>https://figures.iamabhinay.com/voice-dub-transcript-first/</link>
+      <guid isPermaLink="true">https://figures.iamabhinay.com/voice-dub-transcript-first/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>In a dubbing pipeline, a wrong word in the transcript becomes a wrong translation, a cloned voice saying it, and lips redrawn to match. So the one human check sits before all of that.</description>
+    </item>
+    <item>
+      <title>FIG. 02: On a 2019 phone, 4-bit wasn't faster</title>
+      <link>https://figures.iamabhinay.com/q8-beat-4-bit/</link>
+      <guid isPermaLink="true">https://figures.iamabhinay.com/q8-beat-4-bit/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.</description>
+    </item>
+    <item>
+      <title>FIG. 01: plumb won't write a number it can't find</title>
+      <link>https://figures.iamabhinay.com/plumb-number-check/</link>
+      <guid isPermaLink="true">https://figures.iamabhinay.com/plumb-number-check/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Why every number in a plumb answer is checked against the rows the query returned, and why &quot;the data can't answer that&quot; is a real answer.</description>
+    </item>
+  </channel>
+</rss>

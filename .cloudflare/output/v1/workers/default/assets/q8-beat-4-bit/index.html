@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On a 2019 phone, 4-bit wasn't faster | Figures</title>
+<meta name="description" content="I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.">
+<meta name="author" content="Abhinay Reddy Padidam">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://figures.iamabhinay.com/q8-beat-4-bit/">
+<link rel="alternate" type="application/rss+xml" title="Figures, by Abhinay Reddy Padidam" href="https://figures.iamabhinay.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05T00:00:00+05:30">
+<meta property="og:site_name" content="Figures">
+<meta property="og:title" content="On a 2019 phone, 4-bit wasn't faster | Figures">
+<meta property="og:description" content="I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.">
+<meta property="og:url" content="https://figures.iamabhinay.com/q8-beat-4-bit/">
+<meta property="og:image" content="https://figures.iamabhinay.com/og.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F2F2EE">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"One real problem per figure: the system built to solve it, and what was measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/q8-beat-4-bit/#post","headline":"On a 2019 phone, 4-bit wasn't faster","description":"I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/q8-beat-4-bit/","wordCount":366,"keywords":"models, quantization, phones","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/art/figures.webp"}]}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Figures</a>
+  <nav aria-label="Site"><a href="/feed.xml">RSS</a><a href="https://www.iamabhinay.com">Abhinay Reddy Padidam ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <header>
+    <p class="kick"><a href="/">Figures</a> <span>FIG. 02</span></p>
+    <h1>On a 2019 phone, <span class="nw">4-bit</span> wasn't faster</h1>
+    <p class="lede">I measured eight quantization levels of my own fine-tuned FunctionGemma 270M on a Snapdragon 710. 8-bit kept full accuracy at four times the speed of BF16, and 4-bit bought nothing.</p>
+    <p class="meta"><time datetime="2026-12-05">5 Dec 2026</time> · 2 min read · models, quantization, phones</p>
+  </header>
+  <div class="prose">
+<p>I fine-tuned a small model to turn spoken phone commands into tool calls, and I wanted it to run on the phone itself. The usual advice for small devices is to go to 4-bit: smaller file, faster tokens. So before shipping I measured it instead of assuming it.</p>
+<h2>The setup</h2>
+<p>The model is FunctionGemma 270M with a rank-16 LoRA, trained on a free Colab T4. I converted it to GGUF and built eight quantization levels. Each one answered the same 150 held-out commands. The phone is a Realme 3 Pro from 2019 (Snapdragon 710), running on the CPU only, with 6 threads.</p>
+<h2>What came back</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Size</th>
+<th>Commands right</th>
+<th>Phone, tokens/s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BF16</td>
+<td>518 MB</td>
+<td>88.0%</td>
+<td>7.9</td>
+</tr>
+<tr>
+<td><strong>Q8_0 (shipped)</strong></td>
+<td><strong>278 MB</strong></td>
+<td><strong>88.7%</strong></td>
+<td><strong>32.5</strong></td>
+</tr>
+<tr>
+<td>Q6_K</td>
+<td>270 MB</td>
+<td>88.0%</td>
+<td>28.8</td>
+</tr>
+<tr>
+<td>Q5_K_M</td>
+<td>248 MB</td>
+<td>87.3%</td>
+<td>28.0</td>
+</tr>
+<tr>
+<td>Q4_K_M</td>
+<td>241 MB</td>
+<td>83.3%</td>
+<td>30.5</td>
+</tr>
+<tr>
+<td>Q4_K_M + imatrix</td>
+<td>241 MB</td>
+<td>88.0%</td>
+<td>30.3</td>
+</tr>
+<tr>
+<td>IQ4_XS</td>
+<td>230 MB</td>
+<td>88.0%</td>
+<td>32.7</td>
+</tr>
+<tr>
+<td>Q4_0</td>
+<td>230 MB</td>
+<td>82.7%</td>
+<td>32.8</td>
+</tr>
+</tbody></table>
+<h2>4-bit bought nothing here</h2>
+<p>The fastest 4-bit build, Q4_0, ran at 32.8 tokens a second. Q8_0 ran at 32.5. On this phone the difference is noise, and Q4_0 got six points fewer commands right.</p>
+<p>The better 4-bit builds closed the accuracy gap. With an importance matrix, Q4_K_M went from 83.3% back to 88.0%, and IQ4_XS matched BF16 at the same speed as Q8_0. But none of them beat Q8_0 on accuracy, and the most they saved was 48 MB. I haven&#39;t profiled why the smaller files are not faster on this CPU, so I won&#39;t guess.</p>
+<h2>What shipped</h2>
+<p>Q8_0: the most accurate build, half the size of BF16 and four times its speed. With the speeds this close, I took the build that gets the most commands right.</p>
+<p>The lesson is the boring one. A rule of thumb about quantization is a starting point, not an answer. Measure on the device your users actually hold, with the task the model actually does.</p>
+
+  </div>
+  <nav class="pager" aria-label="More figures"><a href="/plumb-number-check/"><span>FIG. 01</span>plumb won't write a number it can't find</a><a class="nx" href="/voice-dub-transcript-first/"><span>FIG. 03</span>Voice-Dub makes you read the transcript first</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <p><b>Figures</b> is written by <a href="https://www.iamabhinay.com">Abhinay Reddy Padidam</a>, Product AI Engineer in Hyderabad, India.</p>
+  <p class="go"><a href="https://www.iamabhinay.com/build">Build something with him</a><a href="mailto:abhinaypadidam97@gmail.com">abhinaypadidam97@gmail.com</a><a href="/feed.xml">RSS</a></p>
+  <p class="gen">The drawing on this site was generated with Magnific. It is not a photo.</p>
+</footer>
+</body>
+</html>

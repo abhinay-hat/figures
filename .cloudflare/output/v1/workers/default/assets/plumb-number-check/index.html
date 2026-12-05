@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plumb won't write a number it can't find | Figures</title>
+<meta name="description" content="Why every number in a plumb answer is checked against the rows the query returned, and why &quot;the data can't answer that&quot; is a real answer.">
+<meta name="author" content="Abhinay Reddy Padidam">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://figures.iamabhinay.com/plumb-number-check/">
+<link rel="alternate" type="application/rss+xml" title="Figures, by Abhinay Reddy Padidam" href="https://figures.iamabhinay.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05T00:00:00+05:30">
+<meta property="og:site_name" content="Figures">
+<meta property="og:title" content="plumb won't write a number it can't find | Figures">
+<meta property="og:description" content="Why every number in a plumb answer is checked against the rows the query returned, and why &quot;the data can't answer that&quot; is a real answer.">
+<meta property="og:url" content="https://figures.iamabhinay.com/plumb-number-check/">
+<meta property="og:image" content="https://figures.iamabhinay.com/og.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F2F2EE">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.iamabhinay.com/#person","name":"Abhinay Reddy Padidam","url":"https://www.iamabhinay.com","jobTitle":"Product AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://github.com/abhinay-hat","https://www.linkedin.com/in/abhinay-padidam","https://www.iamabhinay.com"]},{"@type":"Blog","@id":"https://figures.iamabhinay.com/#blog","name":"Figures","url":"https://figures.iamabhinay.com","description":"One real problem per figure: the system built to solve it, and what was measured.","inLanguage":"en","author":{"@id":"https://www.iamabhinay.com/#person"}},{"@type":"BlogPosting","@id":"https://figures.iamabhinay.com/plumb-number-check/#post","headline":"plumb won't write a number it can't find","description":"Why every number in a plumb answer is checked against the rows the query returned, and why \"the data can't answer that\" is a real answer.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://figures.iamabhinay.com/plumb-number-check/","wordCount":471,"keywords":"plumb, LLMs, data","author":{"@id":"https://www.iamabhinay.com/#person"},"isPartOf":{"@id":"https://figures.iamabhinay.com/#blog"},"image":"https://figures.iamabhinay.com/art/figures.webp"}]}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Figures</a>
+  <nav aria-label="Site"><a href="/feed.xml">RSS</a><a href="https://www.iamabhinay.com">Abhinay Reddy Padidam ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <header>
+    <p class="kick"><a href="/">Figures</a> <span>FIG. 01</span></p>
+    <h1>plumb won't write a number it can't find</h1>
+    <p class="lede">Why every number in a plumb answer is checked against the rows the query returned, and why &quot;the data can't answer that&quot; is a real answer.</p>
+    <p class="meta"><time datetime="2026-12-05">5 Dec 2026</time> · 2 min read · plumb, LLMs, data</p>
+  </header>
+  <div class="prose">
+<p>Ask a spreadsheet a question in English and a language model will happily answer. The trouble is that the answer reads just as well whether or not the number in it is real. A total off by a few rows, a percentage worked out from the wrong column, a figure the model filled in on its own: in a tidy sentence they all look the same.</p>
+<p>So when I built plumb, I set one rule before anything else. plumb never writes a number it can&#39;t find in the data.</p>
+<h2>Where the numbers come from</h2>
+<p>Every sheet you load becomes a table in one DuckDB database. When you ask a question, the model does not answer it directly. It writes SQL, and that SQL is the only way a number gets into the answer.</p>
+<p>Before the SQL runs, a guard parses it with sqlglot and checks it against the schema. A query that does not fit the tables you actually loaded never touches the data.</p>
+<h2>The check after the answer</h2>
+<p>The query runs and the rows come back. Then the model writes the answer in plain English, and this is the step I trust least, because this is where a model rounds, adds things up in its head, or fills a gap.</p>
+<p>So the written answer goes through one more check. Every number in the text is looked up in the rows that came back. If a number isn&#39;t there, the text is replaced. You never see a sentence with a figure the query did not produce.</p>
+<p>It is a blunt check, and that is the point. It does not try to judge whether the prose is good. It asks one question anyone can verify: is this number in the result?</p>
+<h2>&quot;The data can&#39;t answer that&quot; is an answer</h2>
+<p>Not every question should become a query. A planner sends each one down one of five routes: answer it, ask back what an unclear term means, say what the data is missing, just chat, or build a dashboard of several panels.</p>
+<p>The two quiet routes matter as much as the loud one. If the sheet has revenue but no costs and you ask for profit, the honest reply is that the columns can&#39;t answer it, not a number that sounds right.</p>
+<h2>Show the work</h2>
+<p>The SQL is shown under every answer. Charts come back as Vega-Lite and pass their own guard. If you doubt an answer, you can read exactly what ran and check it yourself.</p>
+<p>That is the idea behind most of what I build: a system that does the work should also show it. A number you can trace back to the rows is worth more than a fluent paragraph you have to take on trust.</p>
+<p>You can try plumb at <a href="https://plumb.iamabhinay.com">plumb.iamabhinay.com</a>. The source is on <a href="https://github.com/abhinay-hat/plumb">GitHub</a>.</p>
+
+  </div>
+  <nav class="pager" aria-label="More figures"><span></span><a class="nx" href="/q8-beat-4-bit/"><span>FIG. 02</span>On a 2019 phone, 4-bit wasn't faster</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <p><b>Figures</b> is written by <a href="https://www.iamabhinay.com">Abhinay Reddy Padidam</a>, Product AI Engineer in Hyderabad, India.</p>
+  <p class="go"><a href="https://www.iamabhinay.com/build">Build something with him</a><a href="mailto:abhinaypadidam97@gmail.com">abhinaypadidam97@gmail.com</a><a href="/feed.xml">RSS</a></p>
+  <p class="gen">The drawing on this site was generated with Magnific. It is not a photo.</p>
+</footer>
+</body>
+</html>

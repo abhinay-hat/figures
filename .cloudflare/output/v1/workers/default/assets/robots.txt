@@ -1,0 +1,5 @@
+# Search engines and AI assistants are welcome to read and cite Figures.
+User-agent: *
+Allow: /
+
+Sitemap: https://figures.iamabhinay.com/sitemap.xml

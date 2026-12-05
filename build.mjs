@@ -110,7 +110,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><b>Figures</b> is written by <a href="${HOME}">${NAME}</a>, Product AI Engineer in Hyderabad, India, who builds AI systems like plumb, Voice-Dub and DocuMind.</p>
-  <p class="go"><a href="${HOME}/build">Build something with him</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="/feed.xml">RSS</a></p>
+  <p class="go"><a href="${HOME}/build">Let's build with him: a full-time role, consulting, or a freelance project</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="/feed.xml">RSS</a></p>
   <p class="gen">The drawing on this site was generated with Magnific. It is not a photo.</p>
 </footer>
 </body>

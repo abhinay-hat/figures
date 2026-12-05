@@ -55,7 +55,7 @@ const posts = readdirSync(resolve(DIR, 'posts')).filter(f => f.endsWith('.md')).
 /* structured data: the same person as on iamabhinay.com, so search engines and AI assistants join the two sites */
 const person = { '@type': 'Person', '@id': `${HOME}/#person`, name: NAME, url: HOME, jobTitle: 'Product AI Engineer',
   address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' },
-  worksFor: { '@id': `${HOME}/#asbl` }, sameAs: [GITHUB, LINKEDIN, HOME] }
+  worksFor: { '@id': `${HOME}/#asbl` }, sameAs: [GITHUB, LINKEDIN, HOME, 'https://huggingface.co/PadidamAbhinay'] }
 const orgs = [
   { '@type': 'Organization', '@id': `${HOME}/#asbl`, name: 'ASBL', address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' } },
   { '@type': 'Organization', '@id': `${HOME}/#delta`, name: 'Delta Analytics', url: 'https://deltaanalytics.ai' },
@@ -137,8 +137,8 @@ ${body}
     <div class="who">${avatar()}<p><b>${NAME}</b>, Product AI Engineer in Hyderabad. <a href="/about/">More about him</a></p></div>
     <div class="cols">
       <p><b>Read</b><a href="/">All posts</a><a href="/about/">About Figures</a><a href="/feed.xml">RSS feed</a></p>
-      <p><b>Work with him</b><a href="${HOME}">Portfolio</a><a href="${HOME}/build">Let's build: a full-time role, consulting, or a freelance project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-      <p><b>Elsewhere</b><a href="${GITHUB}">GitHub</a><a href="${LINKEDIN}">LinkedIn</a></p>
+      <p><b>Work with him</b><a href="${HOME}" rel="me">Portfolio</a><a href="${HOME}/build">Let's build: a full-time role, consulting, or a freelance project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+      <p><b>Elsewhere</b><a href="${GITHUB}" rel="me">GitHub</a><a href="${LINKEDIN}" rel="me">LinkedIn</a></p>
     </div>
     <p class="fine">Written by ${NAME}. The pen drawings were generated with Magnific and are not photos; the numbered figures are drawn from each post's own numbers. Spotted a wrong number? <a href="mailto:${EMAIL}?subject=Correction">Tell me</a> and the post will be corrected, with a dated note.</p>
   </div>
@@ -225,7 +225,7 @@ const about = page({
   body: `<article class="wrap narrow about">
   <p class="crumb"><a href="/">Figures</a> <span aria-hidden="true">/</span> About</p>
   <h1>About Figures</h1>
-  <div class="author">${avatar(' lg')}<div><p class="name">${NAME}</p><p>${esc(bio)}</p><p class="links"><a href="${HOME}">Portfolio</a><a href="${HOME}/build">Work with him</a><a href="${GITHUB}">GitHub</a><a href="${LINKEDIN}">LinkedIn</a></p></div></div>
+  <div class="author">${avatar(' lg')}<div><p class="name">${NAME}</p><p>${esc(bio)}</p><p class="links"><a href="${HOME}" rel="me">Portfolio</a><a href="${HOME}/build">Work with him</a><a href="${GITHUB}" rel="me">GitHub</a><a href="${LINKEDIN}" rel="me">LinkedIn</a></p></div></div>
   <div class="prose">
     <h2>What this is</h2>
     <p>Figures is where I write up the AI systems I build. Not tutorials and not news: each post is one real problem, the system I built for it, and the numbers I measured.</p>
@@ -276,7 +276,7 @@ ${p.html}
       </div>
       ${p.tags.length ? `<p class="chips" aria-label="Topics">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
       ${p.sources.length ? `<section class="sources" aria-labelledby="h-src"><h2 id="h-src">How this was measured</h2><ul>${p.sources.map(s => `<li>${s.href ? `<a href="${esc(s.href)}">${esc(s.label)}</a>` : esc(s.label)}</li>`).join('')}</ul></section>` : ''}
-      <section class="author" aria-label="About the author">${avatar(' lg')}<div><p class="name">Written by ${NAME}</p><p>${esc(bio)}</p><p class="links"><a href="${HOME}">Portfolio</a><a href="${HOME}/build">Work with him</a><a href="${GITHUB}">GitHub</a><a href="${LINKEDIN}">LinkedIn</a></p></div></section>
+      <section class="author" aria-label="About the author">${avatar(' lg')}<div><p class="name">Written by ${NAME}</p><p>${esc(bio)}</p><p class="links"><a href="${HOME}" rel="me">Portfolio</a><a href="${HOME}/build">Work with him</a><a href="${GITHUB}" rel="me">GitHub</a><a href="${LINKEDIN}" rel="me">LinkedIn</a></p></div></section>
       ${p.qa.length ? qaHtml('Questions about this post', p.qa) : ''}
       <p class="fix">Spotted a wrong number? <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Correction: ' + p.title)}">Tell me</a> and it will be corrected, with a dated note.</p>
       <nav class="pager" aria-label="More posts">${older ? `<a href="/${older.slug}/"><span>← Older · ${figNo(older.fig)}</span>${tt(older.title)}</a>` : '<span></span>'}${newer ? `<a class="nx" href="/${newer.slug}/"><span>Newer · ${figNo(newer.fig)} →</span>${tt(newer.title)}</a>` : `<a class="nx" href="/"><span>All posts →</span>Back to Figures</a>`}</nav>

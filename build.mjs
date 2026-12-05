@@ -144,6 +144,9 @@ ${body}
   </div>
 </footer>
 ${cls === 'is-post' ? `<script>
+const tb = document.querySelector('.toc-m button'), tl = document.getElementById('toc-m-list')
+tb?.addEventListener('click', () => { const open = tb.getAttribute('aria-expanded') !== 'true'; tb.setAttribute('aria-expanded', open); tl.hidden = !open })
+tl?.addEventListener('click', e => { if (e.target.closest('a')) { tb.setAttribute('aria-expanded', 'false'); tl.hidden = true } })
 document.querySelector('.share')?.addEventListener('click', async e => {
   const b = e.currentTarget, done = document.querySelector('.done'), url = location.href.split('#')[0]
   try {
@@ -177,7 +180,7 @@ const qaHtml = (title, qa) => `<section class="qa" aria-labelledby="h-qa">
 
 const index = page({
   path: '/', title: `Figures: AI systems for real problems, by ${NAME}`,
-  desc: `An engineering blog by ${NAME}: one real problem per post, the AI system built to solve it, and the numbers measured, from spreadsheet Q&A to small models.`,
+  desc: `An engineering blog by ${NAME}: one real problem per post, the AI system built to solve it, and the numbers that were measured.`,
   graph: [{ '@type': 'CollectionPage', '@id': `${SITE}/#page`, url: `${SITE}/`, name: 'Figures', isPartOf: { '@id': `${SITE}/#blog` }, about: { '@id': `${HOME}/#person` } },
     { ...blogNode, blogPost: posts.map(p => ({ '@id': `${SITE}/${p.slug}/#post` })) }, ...posts.map(posting), faqLd(`${SITE}/#faq`, QA)],
   body: `<section class="intro wrap">
@@ -216,8 +219,9 @@ const index = page({
 const about = page({
   path: '/about/', title: `About Figures and ${NAME}`,
   desc: `Who writes Figures, why it is called that, how every post is put together, and where the numbers come from. By ${NAME}, Product AI Engineer.`,
-  graph: [{ '@type': 'AboutPage', '@id': `${SITE}/about/#page`, url: `${SITE}/about/`, name: 'About Figures', about: { '@id': `${HOME}/#person` } },
-    crumbs([['Figures', `${SITE}/`], ['About', `${SITE}/about/`]])],
+  graph: [{ '@type': 'AboutPage', '@id': `${SITE}/about/#page`, url: `${SITE}/about/`, name: 'About Figures', about: { '@id': `${HOME}/#person` },
+    dateModified: posts[0]?.date },
+    crumbs([['Figures', `${SITE}/`], ['About', `${SITE}/about/`]]), faqLd(`${SITE}/about/#faq`, QA)],
   body: `<article class="wrap narrow about">
   <p class="crumb"><a href="/">Figures</a> <span aria-hidden="true">/</span> About</p>
   <h1>About Figures</h1>
@@ -239,6 +243,7 @@ const about = page({
     <h2>Get new posts</h2>
     <p>Add <a href="/feed.xml">the RSS feed</a> to any reader, or follow me on <a href="${LINKEDIN}">LinkedIn</a>.</p>
   </div>
+  ${qaHtml('Questions', QA)}
 </article>`,
 })
 
@@ -246,7 +251,7 @@ const post = (p, i) => {
   const older = posts[i + 1], newer = posts[i - 1]
   const items = p.toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')
   const toc = p.toc.length > 1 ? `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${items}</ol></nav>` : ''
-  const tocPhone = p.toc.length > 1 ? `<details class="toc-m"><summary>On this page · ${p.toc.length} sections</summary><ol>${items}</ol></details>` : ''
+  const tocPhone = p.toc.length > 1 ? `<nav class="toc-m" aria-label="On this page"><button type="button" aria-expanded="false" aria-controls="toc-m-list">On this page · ${p.toc.length} sections</button><ol id="toc-m-list" hidden>${items}</ol></nav>` : ''
   return page({
     path: `/${p.slug}/`, title: `${p.title} | Figures`, desc: p.description, article: p.date, cls: 'is-post',
     graph: [posting(p), crumbs([['Figures', `${SITE}/`], [p.title, `${SITE}/${p.slug}/`]]), ...(p.qa.length ? [faqLd(`${SITE}/${p.slug}/#faq`, p.qa)] : [])],

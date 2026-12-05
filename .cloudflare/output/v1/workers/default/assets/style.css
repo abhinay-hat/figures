@@ -193,10 +193,9 @@ h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:.95;letter-spacing:
 
 /* phones: contents as one tap-to-open box; desktop keeps the side list */
 .toc-m{display:none;border:1px solid var(--line);background:var(--card);margin-bottom:28px;font-family:var(--ui);font-weight:600;font-size:17px}
-.toc-m summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;cursor:pointer;list-style:none}
-.toc-m summary::-webkit-details-marker{display:none}
-.toc-m summary::after{content:'+';font-size:1.3em}
-.toc-m[open] summary::after{content:'−'}
+.toc-m button{font:inherit;color:inherit;background:none;border:0;width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;cursor:pointer;text-align:left}
+.toc-m button::after{content:'+';font-size:1.3em}
+.toc-m button[aria-expanded=true]::after{content:'−'}
 .toc-m ol{list-style:none;border-top:1px solid var(--line);padding:4px 0}
 .toc-m a{display:flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none}
 @media (max-width:1000px){.toc-m{display:block}}

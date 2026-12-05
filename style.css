@@ -263,3 +263,16 @@ h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:.95;letter-spacing:
   .fg-scroll .dg{width:760px;max-width:none}
   .fg-hint{display:block}
 }
+/* post header: words left, the post's pen drawing right on its own paper card */
+.post-head{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,22vw,280px);column-gap:clamp(24px,4vw,56px);align-items:start}
+.post-head>*{grid-column:1}
+.post-head .post-art{grid-column:2;grid-row:1 / span 6;align-self:center;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#F2F2EE;border:1px solid var(--line);padding:10px}
+@media (prefers-color-scheme:dark){.post-head .post-art{filter:none}}
+@media (max-width:760px){
+  .post-head{grid-template-columns:minmax(0,1fr) 108px;column-gap:16px}
+  .post-head .post-art{grid-row:4 / span 2;align-self:center;padding:6px}
+  .post-head h1,.post-head .crumb,.post-head .lede{grid-column:1 / -1}
+}
+.foot .who a{color:#ECECE6}
+/* phones: card summaries stop at three lines; the post itself has the rest */
+@media (max-width:700px){.card .sum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}

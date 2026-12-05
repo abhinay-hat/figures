@@ -15,6 +15,7 @@ source: Read the code | https://github.com/abhinay-hat/Voice-Dub
 source: Built January to February 2026 on one RTX 5090 (32 GB)
 source: Project page with the system diagram | https://www.iamabhinay.com/project/voicedub
 caption: The Voice-Dub pipeline. It stops after the transcript, the first output a person can read, so errors are fixed before they spread.
+art: /art/voicedub.webp
 draft: false
 ---
 

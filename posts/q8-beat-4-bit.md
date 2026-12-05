@@ -16,6 +16,7 @@ source: Phone: Realme 3 Pro (Snapdragon 710), CPU only, 6 threads
 source: Model: FunctionGemma 270M with a rank-16 LoRA, trained on a free Colab T4, converted to GGUF
 source: The full table on the Lab page | https://www.iamabhinay.com/lab
 caption: Speed against accuracy for all eight builds on the phone. No 4-bit build ran meaningfully faster than Q8_0 (32.5 tokens a second), and every one got fewer commands right.
+art: /art/models.webp
 draft: false
 ---
 

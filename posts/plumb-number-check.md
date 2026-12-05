@@ -16,6 +16,7 @@ source: Read the code | https://github.com/abhinay-hat/plumb
 source: Routing eval: 27 of 30 test questions took the right route (20 September 2026, before the October changes)
 source: Project page with the system diagram | https://www.iamabhinay.com/project/plumb
 caption: How a number gets into a plumb answer. Every number reaches the answer through SQL, and stays only if the number check finds it in the rows.
+art: /art/plumb.webp
 draft: false
 ---
 

@@ -134,13 +134,13 @@ ${body}
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="who">${avatar()}<p><b>${NAME}</b><br>${esc(bio)}</p></div>
+    <div class="who">${avatar()}<p><b>${NAME}</b>, Product AI Engineer in Hyderabad. <a href="/about/">More about him</a></p></div>
     <div class="cols">
       <p><b>Read</b><a href="/">All posts</a><a href="/about/">About Figures</a><a href="/feed.xml">RSS feed</a></p>
       <p><b>Work with him</b><a href="${HOME}">Portfolio</a><a href="${HOME}/build">Let's build: a full-time role, consulting, or a freelance project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
       <p><b>Elsewhere</b><a href="${GITHUB}">GitHub</a><a href="${LINKEDIN}">LinkedIn</a></p>
     </div>
-    <p class="fine">Written by ${NAME}. The drawing on the home page was generated with Magnific; it is not a photo. Spotted a wrong number? <a href="mailto:${EMAIL}?subject=Correction">Tell me</a> and the post will be corrected, with a dated note.</p>
+    <p class="fine">Written by ${NAME}. The pen drawings were generated with Magnific and are not photos; the numbered figures are drawn from each post's own numbers. Spotted a wrong number? <a href="mailto:${EMAIL}?subject=Correction">Tell me</a> and the post will be corrected, with a dated note.</p>
   </div>
 </footer>
 ${cls === 'is-post' ? `<script>
@@ -262,6 +262,7 @@ const post = (p, i) => {
     <h1>${tt(p.title)}</h1>
     <p class="lede">${esc(p.summary)}</p>
     <p class="byline">${avatar()}<span><a href="/about/">${NAME}</a><br>${meta(p)}</span></p>
+    ${p.art ? `<img class="post-art" src="${esc(p.art)}" alt="" aria-hidden="true" width="900" height="900">` : ''}
     <p class="acts"><button type="button" class="share" data-title="${esc(p.title)}">Share</button><a href="#h-src">How it was measured</a><span class="done" role="status" aria-live="polite"></span></p>
   </header>
   <div class="post-body">
